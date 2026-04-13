@@ -1,0 +1,232 @@
+:root {
+    --purple: #6366f1;
+    --orange: #f97316;
+    --black: #18181b;
+    --yellow: #facc15;
+    --bg-color: #f3f4f6;
+}
+
+body {
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: var(--bg-color);
+    font-family: 'Inter', -apple-system, sans-serif;
+}
+
+.container {
+    display: flex;
+    width: 950px;
+    height: 650px;
+    background: white;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.15);
+}
+
+/* --- Chap tomon: Fon va Personajlar --- */
+.illustration-side {
+    flex: 1.1;
+    background-color: #f1f3f5; /* Videodagi kabi ochroq kulrang */
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.characters-layer {
+    position: relative;
+    width: 320px;
+    height: 380px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.character {
+    position: absolute;
+    bottom: 0;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s;
+    transform-origin: bottom center;
+}
+
+.purple { width: 100px; height: 260px; background: var(--purple); z-index: 1; left: 45px; border-radius: 12px; }
+.black  { width: 80px;  height: 160px; background: var(--black);  z-index: 2; left: 115px; border-radius: 12px; }
+.orange { width: 190px; height: 110px; background: var(--orange); z-index: 3; left: -20px; border-radius: 90px 90px 40px 40px; }
+.yellow { width: 75px;  height: 135px; background: var(--yellow); z-index: 2; left: 185px; border-radius: 40px 40px 12px 12px; }
+
+.eyes { position: absolute; top: 35px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; transition: opacity 0.3s; }
+.eye { width: 14px; height: 14px; background: white; border-radius: 50%; position: relative; overflow: hidden; }
+.pupil { width: 7.5px; height: 7.5px; background: black; border-radius: 50%; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+/* --- O'ng tomon: Login Form (TO'G'RILANDI) --- */
+.form-side {
+    flex: 0.9;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background-color: #ffffff;
+}
+
+.login-box {
+    width: 100%;
+}
+
+.logo-top {
+    font-size: 24px;
+    margin-bottom: 24px;
+    color: #111;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #111;
+    letter-spacing: -0.5px;
+}
+
+p {
+    color: #666;
+    font-size: 15px;
+    margin: 0 0 32px 0;
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #374151;
+}
+
+input {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    font-size: 16px;
+    color: #111;
+    background-color: #fff;
+    transition: all 0.2s;
+    box-sizing: border-box;
+}
+
+input:focus {
+    border-color: #111;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+}
+
+.password-wrapper {
+    position: relative;
+}
+
+.toggle-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+}
+
+.toggle-btn:hover { color: #111; }
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    margin-bottom: 28px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #4b5563;
+    cursor: pointer;
+}
+
+.options input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #111;
+    margin: 0;
+}
+
+.options a {
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.options a:hover { text-decoration: underline; }
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 12px;
+}
+
+.login-btn:hover { background: #333; }
+
+.google-btn {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 15px;
+    color: #374151;
+    transition: background 0.2s;
+}
+
+.google-btn:hover { background: #f9fafb; }
+
+.signup-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.signup-text a {
+    color: #111;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* --- Holatlar --- */
+.character.look-away { transform: rotateY(180deg); }
+.character.look-away .eyes { opacity: 0; }
+.character.sad { filter: grayscale(0.8); }
